@@ -21,7 +21,8 @@ class MalawiPayeCalculator
       break if remaining <= 0.to_d
 
       limit = BigDecimal(b[:limit].to_s) rescue b[:limit]
-      rate = BigDecimal(b[:rate].to_s)
+     puts b[:rate]
+     rate = BigDecimal(b[:rate].to_s) rescue 0 
 
       if limit.respond_to?(:finite?) && limit.finite?
         taxable_in_bracket = [remaining, BigDecimal(limit.to_s)].min
